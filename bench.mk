@@ -4,6 +4,7 @@ bench: bench.tsv
 tool_lang_script +=	./c_fib/c_fib   _ C       Compiler    _
 tool_lang_script +=	./my_fib/my_fib -s4 -     -    _
 tool_lang_script +=	./my_fib/my_fib -r3 -     -    _
+tool_lang_script +=	neko       _   neko       Interpreter scripts_fib/neko_fib.n
 tool_lang_script +=	luajit     _   Lua        JIT         scripts_fib/lua_fib
 tool_lang_script +=	lua        _   Lua        Interpreter scripts_fib/lua_fib
 tool_lang_script +=	gforth     <   Forth      Interpreter scripts_fib/forth_fib
@@ -23,7 +24,7 @@ tool_lang_script +=	pypy       _   Python3    JIT         scripts_fib/python_fib
 tool_lang_script +=	pike       _   Pike       Interpreter scripts_fib/pike_fib
 tool_lang_script +=	php8.5     _   PHP        Interpreter scripts_fib/php_fib
 
-bench.tsv:
+bench.tsv: my_fib c_fib scripts_fib
 	@rm -f ${.TARGET}
 .for t o l ijc s in ${tool_lang_script}
 	@cmd=`which ${t} 2>/dev/null`; \
