@@ -25,10 +25,12 @@ tool_lang_script +=	pike       _   Pike       Interpreter scripts_fib/pike_fib
 tool_lang_script +=	php8.5     _   PHP        Interpreter scripts_fib/php_fib
 
 bench.tsv: my_fib c_fib scripts_fib
-	@rm -f ${.TARGET}
+
 .for t o l ijc s in ${tool_lang_script}
+bench.tsv: bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv
+bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv:
 	@cmd=`which ${t} 2>/dev/null`; \
-	printf '%s' 'Bench for ${t:T}... ' 1>&2; \
+	printf '%s' 'Bench for ${t:T} ${o:S/_//}... ' 1>&2; \
 	if test -x ${t:Q} -o -n "$$cmd"; then  \
 	  { printf '%s %s\t%s\t%s\t' ${t:T} "${o:S/^_$//}" ${l:Q} ${ijc:Q}; \
 	    time -p ${t} ${o:S/_//} ${s:S/^_$//} 2>&1 >/dev/null | \
@@ -37,6 +39,14 @@ bench.tsv: my_fib c_fib scripts_fib
 	  } >> ${.TARGET}; \
 	else \
 	  echo 'NOT FOUND' 1>&2; \
+	fi
+.endfor
+
+bench.tsv:
+	@printf 'tool\tlanguage\ttype\ttime\n' > ${.TARGET}
+.for t o l ijc s in ${tool_lang_script}
+	@if test -f bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv; then \
+	   cat bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv >> ${.TARGET}; \
 	fi
 .endfor
 
