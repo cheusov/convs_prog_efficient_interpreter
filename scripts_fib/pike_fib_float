@@ -11,7 +11,5 @@ float fib(float n)
 
 int main()
 {
-	for (int i=0; i < 1000; ++i)
-		write(""+fib(28.0)+"\n");
-	write("Hello!");
+	write(""+fib(42.0)+"\n");
 }

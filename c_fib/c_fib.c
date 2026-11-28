@@ -16,8 +16,8 @@ static void usage(void)
 	fprintf(stderr, "usage: c_fib [OPTIONS]\n\
 OPTIONS:\n\
    -h     -- display this screen\n\
-   -n <num>     -- calculate Fib(n), the default is 28\n\
-   -c <count>   -- repeat calculation count times, the default is 1000\n\
+   -n <num>     -- calculate Fib(n), the default is 42\n\
+   -c <count>   -- repeat calculation count times, the default is 1\n\
 \n\
 Examples:\n\
    $ c_fib -c1 -n 5\n\
@@ -29,8 +29,8 @@ int main(int argc, char** argv)
 {
 	int opt;
 
-	int n = 28;
-	int count = 1000;
+	int n = 42;
+	int count = 1;
 	int i;
 
 	while ((opt = getopt(argc, argv, "+c:hn:r:s:t")) != -1) {

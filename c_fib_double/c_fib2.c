@@ -8,8 +8,6 @@ static double fib(double n) {
 }
 
 int main(int argc, char** argv) {
-	for (int i = 0; i < 1000; ++i) {
-		printf("%g\n", fib(28));
-	}
+	printf("%g\n", fib(42));
 	return 0;
 }

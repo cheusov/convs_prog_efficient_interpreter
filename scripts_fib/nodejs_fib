@@ -5,6 +5,4 @@ function fib(n) {
   return fib(n - 1) + fib(n - 2);
 }
 
-var i
-for (i = 0; i < 1000; i++)
-  console.log(fib(28))
+console.log(fib(42))

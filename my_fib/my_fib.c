@@ -316,8 +316,8 @@ static void usage(void)
 OPTIONS:\n\
    -h     -- display this screen\n\
 \n\
-   -n <num>     -- calculate Fib(n), the default is 28\n\
-   -c <count>   -- repeat calculation count times, the default is 1000\n\
+   -n <num>     -- calculate Fib(n), the default is 42\n\
+   -c <count>   -- repeat calculation count times, the default is 1\n\
 \n\
    -s1    -- Forth-like threaded code (Stack-based VM v1)\n\
    -s2    -- SVM v2\n\
@@ -355,8 +355,8 @@ typedef enum {
 int main(int argc, char** argv) {
 	int opt;
 
-	int n = 28;
-	int count = 1000;
+	int n = 42;
+	int count = 1;
 
 	tc_init();
 	interp_init();

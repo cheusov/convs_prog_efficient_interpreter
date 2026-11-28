@@ -8,9 +8,5 @@ define fib (n)
     return fib (n - 1) + fib (n - 2);
 };
 
-variable i;
-
-for (i=0; i<1000; i++)
-{   variable f = fib (28);
-    message ("${f}"$);
-};
+variable f = fib (42);
+message ("${f}"$);

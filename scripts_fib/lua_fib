@@ -10,7 +10,4 @@ function fib(n)
    end
 end
 
--- Example usage
-for i = 1, 1000 do
-   print(fib(28))
-end
+print(fib(42))

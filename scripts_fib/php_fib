@@ -7,8 +7,6 @@ function fib($n) {
     return fib($n - 1) + fib($n - 2);
 }
 
-for ($i = 0; $i < 1000; $i++) {
-    $value = fib(28);
-    echo $value . PHP_EOL;
-}
+$value = fib(42);
+echo $value . PHP_EOL;
 ?>

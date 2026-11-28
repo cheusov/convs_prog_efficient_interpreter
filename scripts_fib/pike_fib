@@ -1,15 +1,11 @@
 #!/usr/bin/env pike
 
-int fib(int n)
-{
+int fib(int n) {
 	if (n == 0) return 0;
 	if (n == 1) return 1;
 	return fib(n-1) + fib(n-2);
 }
 
-int main()
-{
-	for (int i=0; i < 1000; ++i)
-		write(""+fib(28)+"\n");
-	write("Hello!");
+int main() {
+	write(""+fib(42)+"\n");
 }

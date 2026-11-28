@@ -8,7 +8,5 @@ function fib(n) {
 }
 
 BEGIN {
-	for (i = 0; i < 1000; ++i) {
-		print fib(28)
-	}
+	print fib(42)
 }

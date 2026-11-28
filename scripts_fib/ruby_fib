@@ -6,6 +6,4 @@ def fib(n)
   fib(n - 1) + fib(n - 2)
 end
 
-(0..1000).each do
-  puts "#{fib(28)}"
-end
+puts "#{fib(42)}"

@@ -6,7 +6,7 @@ then
 
 : repeat-n ( n -- )
   0 do
-    28 fib .
+    42 fib .
   loop ;
 
-1000 repeat-n
+1 repeat-n

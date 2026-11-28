@@ -12,7 +12,4 @@ sub fib {
     return fib($n - 1) + fib($n - 2);
 }
 
-# Example usage
-for my $i (0..1000) {
-    printf "%d\n", fib(28);
-}
+printf "%d\n", fib(42);
