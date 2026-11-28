@@ -40,6 +40,7 @@ bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv:
 	else \
 	  echo 'NOT FOUND' 1>&2; \
 	fi
+CLEANFILES +=	bench_${t:T:S,/,_,g}${o:C/[_<]//}.tsv
 .endfor
 
 bench.tsv:

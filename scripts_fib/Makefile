@@ -4,4 +4,6 @@ SCRIPTS       =	awk_fib lua_fib perl_fib python_fib slang_fib pike_fib pike_fib_
 neko_fib.n: neko_fib.neko
 	nekoc -o . neko_fib.neko
 
+CLEANFILES   +=	neko_fib.n
+
 .include <mkc.files.mk>

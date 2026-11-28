@@ -50,7 +50,7 @@ PLAY:
     $ time -p ./my_fib/my_fib -r3 >/dev/null
     $ time -p ./scripts_fib/lua_fib >/dev/null
 
-    $ mkcmake bench && cat bench.tsv
+    $ mkcmake -j8 bench && cat bench.tsv
 
 THINK:
 
